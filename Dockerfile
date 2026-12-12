@@ -16,4 +16,8 @@ RUN chown appuser:appgroup app.jar
 
 USER appuser:appgroup
 EXPOSE 8080
+
+# Mark the container unhealthy if the app or its RDS connection stops responding
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
+  CMD wget -qO- http://localhost:8080/actuator/health || exit 1
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
