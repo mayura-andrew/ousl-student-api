@@ -20,6 +20,11 @@
     <properties>
         <java.version>17</java.version>
         <jacoco.version>0.8.12</jacoco.version>
+        <sonar.organization>mayura-andrew</sonar.organization>
+        <sonar.projectKey>mayura-andrew_ousl-student-api</sonar.projectKey>
+        <sonar.projectName>OUSL Student Management Microservice</sonar.projectName>
+        <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+        <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
     </properties>
 
     <dependencies>
